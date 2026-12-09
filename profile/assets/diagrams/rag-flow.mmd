@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor U as 사용자
+  participant C as Chat
+  participant L as OpenAI
+  participant S as Search
+  participant R as Redis
+  participant P as PostgreSQL
+
+  U->>C: 질문 (SSE /chat/message/:sessionId)
+  C->>L: 질문 정규화<br/>"멤버를 초대하려면?" → "멤버 초대 방법"
+  C->>S: FTS 검색 상위 5개 + 주변 문맥
+  S->>R: 캐시 조회
+  alt 캐시 없음
+    S->>P: to_tsquery('korean') · ts_rank
+    S->>R: 결과 10분 캐시
+  end
+  C->>C: 1위 점수의 30% 미만 청크 제외
+  C->>L: 근거 청크 + 이전 대화로 답변 생성
+  L-->>U: 토큰 단위 스트리밍 + 참고 문서 링크
+  C->>P: chat_logs 저장<br/>SUCCESS · OUT_OF_SCOPE · NO_DOCUMENT
+  opt NO_DOCUMENT
+    C->>P: unanswered_questions 빈도 +1
+  end
