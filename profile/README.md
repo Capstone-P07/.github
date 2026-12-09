@@ -30,6 +30,7 @@
   <a href="#화면">화면</a> ·
   <a href="#시스템-아키텍처">시스템 아키텍처</a> ·
   <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#team">Team</a> ·
   <a href="#트러블슈팅">트러블슈팅</a> ·
   <a href="#repositories">Repositories</a>
 </p>
@@ -135,6 +136,19 @@ Riido를 쓰다 막히면 사용자는 가이드 문서를 직접 뒤져야 합�
 | **문서 처리** | <img src="https://img.shields.io/badge/marked-555555?style=flat-square&logo=markdown&logoColor=white" alt="marked"/> <img src="https://img.shields.io/badge/cheerio-E88C1F?style=flat-square" alt="cheerio"/> | GitBook Markdown → HTML → 섹션 → 청크 |
 | **Infra · Data** | <img src="https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16"/> <img src="https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"/> <img src="https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white" alt="AWS EC2"/> <img src="https://img.shields.io/badge/PM2-2B037A?style=flat-square&logo=pm2&logoColor=white" alt="PM2"/> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"/> | 로컬 DB · 캐시 구성, 스키마(`init.sql`), 백엔드 PR 빌드 확인 · `main` 자동 배포 |
 | **Quality** | <img src="https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white" alt="Jest"/> <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white" alt="ESLint"/> <img src="https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black" alt="Prettier"/> | 파서 · 청커 · 검색 · 권한 단위 테스트, 린트 |
+
+## Team
+
+네 명이 기능 단위로 나눠 맡고, 각자 맡은 기능을 백엔드 API부터 화면까지 직접 연결했습니다.
+
+| 포지션 | 팀원 | 담당 | 대표 PR | 트러블슈팅 |
+| :--- | :--- | :--- | :--- | :--- |
+| **채팅 · LLM · 운영 데이터** | 박유미 (팀장) [@eumee417](https://github.com/eumee417) | SSE 채팅 API · 채팅 UI, LLM 연동 · 응답 유형 기록, 대화 기록 · FAQ · 통계 실데이터 연동, dev/main 병합 · 배포 스키마, 한국어 FTS · RAG 품질, 모니터링 · CI/CD | [be#19](https://github.com/Capstone-P07/p07-backend/pull/19) [be#25](https://github.com/Capstone-P07/p07-backend/pull/25) [be#42](https://github.com/Capstone-P07/p07-backend/pull/42) [fe#4](https://github.com/Capstone-P07/p07-frontend/pull/4) | [Backend](#backend-트러블슈팅) · [Frontend](#frontend-트러블슈팅) |
+| **문서 색인 · 관리자 콘솔** | 권현석 [@wp230](https://github.com/wp230) | 문서 파싱 · 청킹 · CRUD · 재색인 API, 한국어 FTS 이미지(mecab-ko), 문서 업로드 · Markdown 편집 UI, 미해결 질문 API/UI, Swagger | [be#18](https://github.com/Capstone-P07/p07-backend/pull/18) [be#34](https://github.com/Capstone-P07/p07-backend/pull/34) [be#40](https://github.com/Capstone-P07/p07-backend/pull/40) [fe#3](https://github.com/Capstone-P07/p07-frontend/pull/3) | [Backend](#backend-트러블슈팅) · [Frontend](#frontend-트러블슈팅) · [Infra](#infra-트러블슈팅) |
+| **통계 API · 분석 대시보드** | 양윤서 [@yunseoo123](https://github.com/yunseoo123) | 관리자 통계 API, 통계 대시보드 UI, 다크/라이트 테마, 초기 문서 파싱 · 청킹 참여 | [be#23](https://github.com/Capstone-P07/p07-backend/pull/23) [fe#6](https://github.com/Capstone-P07/p07-frontend/pull/6) | — |
+| **인증 · 피드백 · 질문 정규화** | 이세빈 [@sebinlee0731](https://github.com/sebinlee0731) | 인증 모듈 · 회원가입 검증, 채팅 기능 연동, 피드백 API/UI, 질문 정규화 | [be#28](https://github.com/Capstone-P07/p07-backend/pull/28) [be#22](https://github.com/Capstone-P07/p07-backend/pull/22) [fe#5](https://github.com/Capstone-P07/p07-frontend/pull/5) | [Backend](#backend-트러블슈팅) |
+
+<sub>be = p07-backend, fe = p07-frontend. 담당은 발표자료의 역할 분배 기준입니다.</sub>
 
 ## 트러블슈팅
 
