@@ -8,6 +8,8 @@
   <strong>문서에 근거해서만 답하는 Riido 서비스 안내 RAG 챗봇</strong>
   <br/>
   Riido 이용가이드를 한국어 형태소 단위로 색인하고, 근거 문서 링크와 함께 답변을 실시간으로 보여줍니다.
+  <br/>
+  <sub>2026-1 산학협력 캡스톤디자인Ⅱ · 삼육대학교 SW중심대학사업단 × ㈜스위그 뤼이도(Riido)</sub>
 </p>
 
 <p align="center">
@@ -20,6 +22,7 @@
   <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI"/>
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
   <img src="https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white" alt="AWS EC2"/>
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"/>
 </p>
 
 <p align="center">
@@ -76,10 +79,10 @@ Riido를 쓰다 막히면 사용자는 가이드 문서를 직접 뒤져야 합�
 ## 시스템 아키텍처
 
 <p align="center">
-  <a href="assets/diagrams/architecture.mmd">
+  <a href="https://github.com/Capstone-P07/.github/blob/main/profile/assets/diagrams/p07-system-stack.png">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/architecture-dark.png"/>
-      <img src="assets/diagrams/architecture-light.png" width="100%" alt="시스템 아키텍처: Next.js 챗봇 위젯과 어드민 콘솔이 NestJS 백엔드를 호출하고, 백엔드는 PostgreSQL, Redis, OpenAI를 사용"/>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/p07-system-stack-dark.png"/>
+      <img src="assets/diagrams/p07-system-stack.png" width="100%" alt="시스템 구성도: Vercel의 챗봇 위젯·어드민 콘솔이 AWS EC2의 NestJS API(Chat·Search·Auth·Docs·Admin·Logs)를 호출하고, NestJS는 Docker의 PostgreSQL(mecab-ko FTS)·Redis와 OpenAI gpt-4o-mini를 사용. GitHub Actions가 EC2에 배포하고 CloudWatch가 모니터링"/>
     </picture>
   </a>
 </p>
@@ -92,10 +95,10 @@ Riido를 쓰다 막히면 사용자는 가이드 문서를 직접 뒤져야 합�
 ### 질문 → 답변 흐름
 
 <p align="center">
-  <a href="assets/diagrams/rag-flow.mmd">
+  <a href="https://github.com/Capstone-P07/.github/blob/main/profile/assets/diagrams/p07-rag-flow.png">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/rag-flow-dark.png"/>
-      <img src="assets/diagrams/rag-flow-light.png" width="100%" alt="질문 처리 순서: 질문 정규화, FTS 검색과 Redis 캐시, 점수 필터, 답변 스트리밍, 응답 유형 저장"/>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/p07-rag-flow-dark.png"/>
+      <img src="assets/diagrams/p07-rag-flow.png" width="100%" alt="질문 → 답변 10단계: 질문 입력, 질문 정규화, Redis 캐시 확인, 한국어 FTS 검색, 근거 보강, 상대 임계값 필터, 이전 대화, gpt-4o-mini 답변 생성, SSE 전송, 대화 기록과 미해결 질문 수집"/>
     </picture>
   </a>
 </p>
@@ -107,10 +110,10 @@ Riido를 쓰다 막히면 사용자는 가이드 문서를 직접 뒤져야 합�
 ### 문서 색인 파이프라인
 
 <p align="center">
-  <a href="assets/diagrams/indexing.mmd">
+  <a href="https://github.com/Capstone-P07/.github/blob/main/profile/assets/diagrams/p07-indexing-flow.png">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/indexing-dark.png"/>
-      <img src="assets/diagrams/indexing-light.png" width="100%" alt="문서 색인 순서: GitBook 정규화, Markdown을 HTML로, 섹션 분리, 청킹, doc_chunks 저장, DB 트리거가 형태소 색인"/>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/p07-indexing-flow-dark.png"/>
+      <img src="assets/diagrams/p07-indexing-flow.png" width="100%" alt="문서 색인 9단계: 가이드 문서, 어드민 업로드, POST /docs, Markdown 파싱, 섹션 분리, 청킹, 트랜잭션 저장, mecab-ko FTS 트리거, GIN 인덱스. 재색인·삭제·수정 경로 포함"/>
     </picture>
   </a>
 </p>
@@ -119,7 +122,7 @@ Riido를 쓰다 막히면 사용자는 가이드 문서를 직접 뒤져야 합�
 - **청킹** — 섹션 경계를 지키며 800자 단위, 80자 겹침으로 자릅니다.
 - **한 트랜잭션** — 업로드 → 파싱 → 청킹 → INSERT가 한 번에 처리되고, INSERT 순간 DB 트리거가 mecab-ko로 `fts_vector`를 채웁니다.
 
-<sub>다이어그램은 Mermaid로 그렸습니다. 원본은 <a href="assets/diagrams">assets/diagrams</a>의 <code>.mmd</code> 파일입니다.</sub>
+<sub>다이어그램은 <a href="https://github.com/caru-ini/stack-diagram">stack-diagram</a>으로 그렸습니다. HTML 원본은 <a href="assets/diagrams">assets/diagrams</a>에 있습니다.</sub>
 
 ## Tech Stack
 
